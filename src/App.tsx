@@ -917,7 +917,7 @@ function About({
       <h3>Ceilings (conservative defaults)</h3>
       <table className="ceilings-table">
         <thead>
-          <tr><th>Agent</th><th>Adult</th><th>Cap</th><th>Paediatric</th></tr>
+          <tr><th>Agent</th><th>Adult</th><th>Paed</th></tr>
         </thead>
         <tbody>
           {AGENTS.map((a) => (
@@ -928,8 +928,7 @@ function About({
                   ` (+adrenaline ${a.adultWithAdrenaline.mgPerKg} mg/kg, max ${a.adultWithAdrenaline.capMg} mg)`}
                 {a.note ? <div className="hint">{a.note}</div> : null}
               </td>
-              <td>{a.adult.mgPerKg} mg/kg</td>
-              <td>{a.adult.capMg} mg</td>
+              <td>{a.adult.mgPerKg} mg/kg (max {a.adult.capMg} mg)</td>
               <td>{a.paediatric.mgPerKg} mg/kg (max {a.paediatric.capMg} mg)</td>
             </tr>
           ))}

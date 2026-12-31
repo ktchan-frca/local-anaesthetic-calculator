@@ -712,3 +712,7 @@ ion-button[disabled] {
   line-height: 1.55;
 }
 .sources li { margin-bottom: 0.45rem; }
+
+.ceilings-table { table-layout: fixed; }
+.ceilings-table th:first-child, .ceilings-table td:first-child { width: 46%; }
+.ceilings-table td { overflow-wrap: break-word; }
