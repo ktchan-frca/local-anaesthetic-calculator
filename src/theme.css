@@ -690,3 +690,11 @@ ion-button[disabled] {
   letter-spacing: 0.06em;
   white-space: nowrap;
 }
+
+.breast-recipe {
+  text-transform: uppercase;
+  color: var(--ion-color-medium);
+  font-size: clamp(0.62rem, 2.9vw, 0.78rem);
+  letter-spacing: 0.03em;
+  overflow: hidden;
+}
