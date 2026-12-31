@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   IonApp,
   IonButton,
@@ -55,6 +55,11 @@ const newRow = (dose: GivenDose): DoseRow => ({ ...dose, id: ++rowId });
 
 export default function App() {
   const [tab, setTab] = useState<Tab>('quick');
+  const contentRef = useRef<HTMLIonContentElement>(null);
+  const changeTab = (t: Tab) => {
+    setTab(t);
+    contentRef.current?.scrollToTop(0);
+  };
   const [theme, setTheme] = useState<'auto' | 'light' | 'dark'>(() => {
     const saved = localStorage.getItem('la-theme');
     return saved === 'light' || saved === 'dark' ? saved : 'auto';
@@ -102,9 +107,9 @@ export default function App() {
 
   const [plannedMode, setPlannedMode] = useState<'rows' | 'recipe'>('rows');
   const [plannedRecipe, setPlannedRecipe] = useState<Recipe | null>(null);
-  const [plannedRecipeVolume, setPlannedRecipeVolume] = useState('30');
+  const [plannedRecipeVolume, setPlannedRecipeVolume] = useState('');
   const [planned, setPlanned] = useState<DoseRow[]>([
-    newRow({ agentId: 'levobupivacaine', concentrationPct: 0.25, volumeMl: 20 }),
+    newRow({ agentId: 'levobupivacaine', concentrationPct: 0.25, volumeMl: 0 }),
   ]);
 
   const weightKg = Number(weight);
@@ -202,7 +207,7 @@ export default function App() {
           <IonToolbar>
             <IonSegment
               value={tab}
-              onIonChange={(e) => setTab(e.detail.value as Tab)}
+              onIonChange={(e) => changeTab(e.detail.value as Tab)}
             >
               <IonSegmentButton value="quick">
                 <IonLabel>Quick answer</IonLabel>
@@ -217,7 +222,7 @@ export default function App() {
           </IonToolbar>
         </IonHeader>
 
-        <IonContent className="ion-padding">
+        <IonContent ref={contentRef} className="ion-padding">
           {tab === 'quick' && (
             <div className="column">
               <div className="progress" aria-label={`Step ${step} of 5`}>
@@ -282,14 +287,16 @@ export default function App() {
                   <div className="strength-row">
                     <IonButton
                       expand="block"
+                      fill={givenAnswered === true ? 'solid' : 'outline'}
                       onClick={() => {
                         setGivenAnswered(true);
                       }}
                     >
-                      YES
+                      {givenAnswered === true ? '✓ YES' : 'YES'}
                     </IonButton>
                     <IonButton
                       expand="block"
+                      fill={givenAnswered === false ? 'solid' : 'outline'}
                       onClick={() => {
                         setGivenAnswered(false);
                         setAlreadyGiven([]);
@@ -311,7 +318,7 @@ export default function App() {
                           const c = r.components[0];
                           setAlreadyGiven([
                             ...alreadyGiven,
-                            newRow({ ...c, volumeMl: 20 }),
+                            newRow({ ...c, volumeMl: 0 }),
                           ]);
                         }}
                       />
@@ -322,7 +329,7 @@ export default function App() {
                       />
                       <IonButton
                         expand="block"
-                        disabled={alreadyGiven.length === 0}
+                        disabled={alreadyGiven.length === 0 || alreadyGiven.some((r) => !(r.volumeMl > 0))}
                         onClick={() => advance(4)}
                       >
                         Continue
@@ -352,18 +359,18 @@ export default function App() {
               {step === 5 && (
                 <section className="panel">
                   <div className="chips">
-                    <IonChip onClick={() => editStep(2)}>
+                    <IonChip onClick={() => editStep(2)}>✎ 
                       {mode === 'adult' ? 'Adult' : 'Child'} ·{' '}
                       {dosingKg?.toFixed(1)} kg
                     </IonChip>
-                    <IonChip onClick={() => editStep(3)}>
+                    <IonChip onClick={() => editStep(3)}>✎ 
                       {alreadyGiven.length === 0
                         ? 'Nothing given'
                         : alreadyGiven
                             .map((d) => `${componentLabel(d)} ${d.volumeMl} mL`)
                             .join(' + ')}
                     </IonChip>
-                    <IonChip onClick={() => editStep(4)}>{recipe?.label}</IonChip>
+                    <IonChip onClick={() => editStep(4)}>✎ {recipe?.label}</IonChip>
                   </div>
 
                   {result && recipe ? (
@@ -476,7 +483,7 @@ export default function App() {
                       newRow({
                         agentId: 'levobupivacaine',
                         concentrationPct: 0.25,
-                        volumeMl: 20,
+                        volumeMl: 0,
                       }),
                     ])
                   }
@@ -519,7 +526,7 @@ export default function App() {
                       onClick={() =>
                         setPlanned([
                           ...planned,
-                          newRow({ agentId: 'lidocaine', concentrationPct: 1, volumeMl: 10 }),
+                          newRow({ agentId: 'lidocaine', concentrationPct: 1, volumeMl: 0 }),
                         ])
                       }
                     >
@@ -637,14 +644,14 @@ function CeilingBar({
       </div>
       <div className="ceiling-scale">
         <span>0%</span>
-        <span>Ceiling 100%</span>
-        <span>120%</span>
+        <span className="ceiling-scale-100">Ceiling 100%</span>
+        <span>120%{total > 1.2 ? ' →' : ''}</span>
       </div>
       <p className="ceiling-legend">
         <span className="swatch already" /> Already given{' '}
         {(alreadyFraction * 100).toFixed(1)}%
         {'   '}
-        <span className="swatch planned" /> Planned{' '}
+        <span className={`swatch planned ${zone}`} /> Planned{' '}
         {(plannedFraction * 100).toFixed(1)}%
       </p>
       {total > 1 ? (
@@ -811,7 +818,7 @@ function DoseRows({
               label="Volume (mL)"
               type="number"
               inputMode="decimal"
-              value={row.volumeMl}
+              value={row.volumeMl || ''}
               onIonInput={(e) =>
                 update(row.id, { volumeMl: Number(e.detail.value) })
               }

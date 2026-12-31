@@ -181,7 +181,7 @@ export function PatientEditor({
           Dosing weight <strong>{dosingKg.toFixed(1)} kg</strong>
         </p>
       ) : (
-        <p className="warning">Enter a weight to calculate.</p>
+        <p className="hint">Enter a weight to calculate.</p>
       )}
     </div>
   );
