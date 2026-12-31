@@ -698,3 +698,17 @@ ion-button[disabled] {
   letter-spacing: 0.03em;
   overflow: hidden;
 }
+
+.caveat {
+  border-left: 5px solid #e8a13a;
+  background: var(--app-bg);
+  border-radius: 0 12px 12px 0;
+  padding: 0.65rem 0.9rem;
+  font-weight: 600;
+}
+
+.sources {
+  padding-left: 1.1rem;
+  line-height: 1.55;
+}
+.sources li { margin-bottom: 0.45rem; }

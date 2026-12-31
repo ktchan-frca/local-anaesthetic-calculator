@@ -14,7 +14,7 @@
  * Bump CLINICAL_DATA_VERSION whenever any value in this file changes, and
  * record the change in the README changelog.
  */
-export const CLINICAL_DATA_VERSION = '2026-12-31.1';
+export const CLINICAL_DATA_VERSION = '2027-01-01.2';
 
 export type AgentId =
   | 'levobupivacaine'
@@ -54,6 +54,7 @@ export const AGENTS: AgentDef[] = [
     strengthsPct: [0.125, 0.25, 0.5, 0.75],
     adult: { mgPerKg: 2, capMg: 150 },
     paediatric: { mgPerKg: 2, capMg: 150 },
+    note: 'SmPC maximum single dose 150 mg; 2 mg/kg is the conventional scaling. Paediatric ilioinguinal/iliohypogastric maximum 1.25 mg/kg per side.',
   },
   {
     id: 'bupivacaine',
@@ -70,6 +71,7 @@ export const AGENTS: AgentDef[] = [
     // Conservative end of the SmPC 2.5-3.0 mg/kg range for a single
     // paediatric peripheral block.
     paediatric: { mgPerKg: 2.5, capMg: 225 },
+    note: 'Adult 3 mg/kg / 225 mg is a conservative conventional ceiling, not a UK SmPC-stated maximum.',
   },
   {
     id: 'lidocaine',
@@ -79,28 +81,31 @@ export const AGENTS: AgentDef[] = [
     adultWithAdrenaline: { mgPerKg: 7, capMg: 500 },
     paediatric: { mgPerKg: 3, capMg: 200 },
     paediatricWithAdrenaline: { mgPerKg: 7, capMg: 500 },
+    note: 'Plain 3 mg/kg / 200 mg is conservative: the UK SmPC allows up to 4.5 mg/kg / 300 mg in some tissues.',
   },
   {
     id: 'prilocaine',
     name: 'Prilocaine',
     strengthsPct: [0.5, 1, 2],
     adult: { mgPerKg: 6, capMg: 400 },
-    paediatric: { mgPerKg: 6, capMg: 400 },
-    note: 'Methaemoglobinaemia caution, especially in infants.',
+    paediatric: { mgPerKg: 5, capMg: 400 },
+    note: 'Paediatric 5 mg/kg per BNFC. Avoid under 6 months: methaemoglobinaemia risk.',
   },
   {
     id: 'mepivacaine',
     name: 'Mepivacaine',
     strengthsPct: [1, 1.5, 2],
-    adult: { mgPerKg: 5, capMg: 400 },
-    paediatric: { mgPerKg: 4.5, capMg: 400 },
+    adult: { mgPerKg: 4.4, capMg: 300 },
+    paediatric: { mgPerKg: 3, capMg: 300 },
+    note: 'UK dental SmPC limits (Scandonest); contraindicated under 4 years.',
   },
   {
     id: 'articaine',
     name: 'Articaine',
     strengthsPct: [4],
     adult: { mgPerKg: 7, capMg: 500 },
-    paediatric: { mgPerKg: 7, capMg: 500 },
+    paediatric: { mgPerKg: 7, capMg: 385 },
+    note: 'UK/EU licence is dental articaine with adrenaline only; children over 4 years, cap 385 mg.',
   },
   {
     id: 'chloroprocaine',
@@ -108,6 +113,7 @@ export const AGENTS: AgentDef[] = [
     strengthsPct: [1, 2, 3],
     adult: { mgPerKg: 11, capMg: 800 },
     paediatric: { mgPerKg: 11, capMg: 800 },
+    note: 'Peripheral ceiling is from the US label; the UK product is intrathecal only. Not UK-licensed for block/infiltration.',
   },
 ];
 

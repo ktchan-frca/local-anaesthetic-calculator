@@ -35,6 +35,10 @@ bump it and note the change here whenever a ceiling changes.
 
 ### Clinical data changelog
 
+- 2027-01-01.2 — source audit: mepivacaine to UK dental SmPC
+  (4.4 mg/kg / 300 mg adult, 3 mg/kg paediatric), paediatric prilocaine
+  5 mg/kg (BNFC), paediatric articaine cap 385 mg; articaine/chloroprocaine
+  labelled dental-only / US-label respectively; per-agent source notes.
 - 2026-12-31.1 — initial ceiling set, as above. Breast-surgery mixture
   preset: 15 mL lidocaine 2% with adrenaline 1:200,000 + 15 mL bupivacaine
   0.25%.

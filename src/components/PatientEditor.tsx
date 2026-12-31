@@ -7,7 +7,6 @@ import {
   IonSegmentButton,
   IonSelect,
   IonSelectOption,
-  IonToggle,
 } from '@ionic/react';
 import type { AgeBand, PatientMode } from '../core/calculator';
 import { bmi, type DosingWeightBasis, type Sex } from '../core/weights';
@@ -85,13 +84,11 @@ export function PatientEditor({
               </IonButton>
             ))}
           </div>
-          <IonItem lines="none">
-            <IonLabel>Under 6 months: halve ceilings</IonLabel>
-            <IonToggle
-              checked={value.under6}
-              onIonChange={(e) => onChange({ under6: e.detail.checked })}
-            />
-          </IonItem>
+          {value.ageBand === 'under6mo' && (
+            <p className="caveat">
+              Under 6 months: all ceilings are halved in this calculation.
+            </p>
+          )}
         </>
       )}
 

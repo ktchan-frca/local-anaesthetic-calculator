@@ -914,47 +914,50 @@ function About({
         largest total volume of that mixture fitting the remaining allowance.
         Volumes are always rounded down.
       </p>
-      <h3>Ceilings (UK conservative defaults)</h3>
-      <IonList>
-        {AGENTS.map((a) => (
-          <IonItem key={a.id}>
-            <IonLabel>
-              {a.name}: adult {a.adult.mgPerKg} mg/kg (max {a.adult.capMg} mg)
-              {a.adultWithAdrenaline &&
-                `; with adrenaline ${a.adultWithAdrenaline.mgPerKg} mg/kg (max ${a.adultWithAdrenaline.capMg} mg)`}
-              {a.paediatric.mgPerKg !== a.adult.mgPerKg &&
-                `; paediatric ${a.paediatric.mgPerKg} mg/kg`}
-              {a.note ? `. ${a.note}` : ''}
-            </IonLabel>
-          </IonItem>
-        ))}
-      </IonList>
+      <h3>Ceilings (conservative defaults)</h3>
+      <table className="ceilings-table">
+        <thead>
+          <tr><th>Agent</th><th>Adult</th><th>Cap</th><th>Paediatric</th></tr>
+        </thead>
+        <tbody>
+          {AGENTS.map((a) => (
+            <tr key={a.id}>
+              <td>
+                {a.name}
+                {a.adultWithAdrenaline &&
+                  ` (+adrenaline ${a.adultWithAdrenaline.mgPerKg} mg/kg, max ${a.adultWithAdrenaline.capMg} mg)`}
+                {a.note ? <div className="hint">{a.note}</div> : null}
+              </td>
+              <td>{a.adult.mgPerKg} mg/kg</td>
+              <td>{a.adult.capMg} mg</td>
+              <td>{a.paediatric.mgPerKg} mg/kg (max {a.paediatric.capMg} mg)</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
       <p>
-        The plain/with-adrenaline choice applies to lidocaine only, as
-        adrenaline does not change the ceiling of the other agents here.
-        Prilocaine keeps its conservative plain ceiling. Paediatric ceilings
-        never exceed adult caps; under 6 months they are halved. Typical
-        paediatric block doses are well below these ceilings (about
-        0.5-1.5 mg/kg for long-acting agents).
+        The plain/with-adrenaline choice applies to lidocaine only.
+        Prilocaine keeps its conservative plain ceiling. Under 6 months
+        ceilings are halved (Morton, BJA Education); typical paediatric
+        long-acting block doses are about 0.5-1.5 mg/kg (ESRA/ASRA 2018),
+        well below these ceilings. Adjusted weight (IBW + 0.4 x excess) is
+        an optional conventional scalar, not validated specifically for
+        local anaesthetic dosing.
       </p>
       <h3>Sources</h3>
+      <ul className="sources">
+        <li><a href="https://bnf.nice.org.uk/" target="_blank" rel="noreferrer">BNF</a> and <a href="https://bnfc.nice.org.uk/drugs/prilocaine-hydrochloride/" target="_blank" rel="noreferrer">BNFC (prilocaine)</a></li>
+        <li>eMC SmPCs: <a href="https://www.medicines.org.uk/emc/product/15149/smpc" target="_blank" rel="noreferrer">lidocaine</a>, <a href="https://www.medicines.org.uk/emc/product/11612/smpc" target="_blank" rel="noreferrer">bupivacaine</a>, <a href="https://www.medicines.org.uk/emc/product/101731/smpc" target="_blank" rel="noreferrer">levobupivacaine</a>, <a href="https://www.medicines.org.uk/emc/product/15803/smpc" target="_blank" rel="noreferrer">ropivacaine</a>, <a href="https://www.medicines.org.uk/emc/product/15158/smpc" target="_blank" rel="noreferrer">chloroprocaine (UK, intrathecal)</a></li>
+        <li><a href="https://www.ema.europa.eu/en/medicines/human/referrals/septanest-associated-names" target="_blank" rel="noreferrer">EMA articaine (dental) SmPC</a>; <a href="https://www.septodont.co.uk/wp-content/uploads/sites/12/2022/12/PI-Scandonest-3-percent-plain-UK.pdf" target="_blank" rel="noreferrer">UK mepivacaine SmPC</a>; <a href="https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=823a2335-05d0-4391-b612-316bfee9b1ea" target="_blank" rel="noreferrer">US chloroprocaine label</a></li>
+        <li>Rosenberg et al., maximum dose recommendations are not evidence-based (PMID 15635516); Neal et al., ASRA LAST advisory 2018 (PMID 29356773) — ceilings are not a guarantee, count all sources, reduce for patient/site factors</li>
+        <li><a href="https://www.bjaed.org/article/S1743-1816(17)30594-2/pdf" target="_blank" rel="noreferrer">Morton, BJA Education — paediatric dosing, ~50% reduction under 6 months</a>; Suresh et al., ESRA/ASRA paediatric regional 2018 (PMID 29319604); Guay 2009, prilocaine methaemoglobinaemia (PMID 19224791)</li>
+        <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5029585/" target="_blank" rel="noreferrer">Association of Anaesthetists / SOBA — lean or adjusted weight in obesity</a>; Devine 1974 (IBW); Janmahasatian 2005 (LBW, PMID 16176118)</li>
+      </ul>
       <p>
-        Ceilings follow UK practice as described in the{' '}
-        <a href="https://bnf.nice.org.uk/" target="_blank" rel="noreferrer">
-          BNF
-        </a>{' '}
-        and the individual product{' '}
-        <a
-          href="https://www.medicines.org.uk/emc"
-          target="_blank"
-          rel="noreferrer"
-        >
-          SmPCs (eMC)
-        </a>
-        ; dosing weight uses Devine ideal body weight and Janmahasatian lean
-        body weight. Check against the current SmPC/BNF and local policy
-        before use. Clinical data version {CLINICAL_DATA_VERSION} (31 Dec
-        2026).
+        Several mg/kg figures are conservative UK teaching conventions rather
+        than verbatim SmPC maxima, as noted per agent. Check against the
+        current SmPC/BNF and local policy before use. Clinical data version{' '}
+        {CLINICAL_DATA_VERSION} (1 Jan 2027).
       </p>
     </div>
   );
