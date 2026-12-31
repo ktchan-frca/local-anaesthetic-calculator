@@ -326,3 +326,122 @@ summary {
   padding: 0.8rem 1rem;
   background: var(--app-bg);
 }
+
+/* Check tab: ceiling completion bar hero. */
+.dosing-weight {
+  font-size: 1.05rem;
+}
+
+.ceiling-card {
+  text-align: center;
+  border-top: 6px solid var(--app-teal);
+}
+
+.ceiling-card.near {
+  border-top-color: #e8a13a;
+}
+
+.ceiling-card.over {
+  border-top-color: var(--ion-color-danger);
+}
+
+.ceiling-card .answer-label,
+.ceiling-card .answer-sub {
+  color: var(--ion-color-medium);
+  opacity: 1;
+}
+
+.ceiling-pct {
+  font-size: clamp(3rem, 15vw, 4.4rem);
+  font-weight: 850;
+  line-height: 1.05;
+  margin: 0.15rem 0;
+  color: var(--app-teal);
+}
+
+.ceiling-card.near .ceiling-pct {
+  color: #d98a1f;
+}
+
+.ceiling-card.over .ceiling-pct {
+  color: var(--ion-color-danger);
+}
+
+.ceiling-bar {
+  position: relative;
+  height: 1.6rem;
+  border-radius: 999px;
+  background: var(--app-bg);
+  border: 1px solid var(--app-border);
+  overflow: hidden;
+  margin: 1rem 0 0.35rem;
+}
+
+.ceiling-fill {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  transition: width 0.35s ease, left 0.35s ease;
+}
+
+.ceiling-fill.already {
+  left: 0;
+  background: linear-gradient(90deg, #7db3dd, var(--ion-color-primary));
+}
+
+.ceiling-fill.planned {
+  background: linear-gradient(90deg, var(--app-teal), #35b6a2);
+}
+
+.ceiling-card.near .ceiling-fill.planned {
+  background: linear-gradient(90deg, #e8a13a, #f2c14e);
+}
+
+.ceiling-card.over .ceiling-fill.planned {
+  background: linear-gradient(90deg, #e8a13a, var(--ion-color-danger));
+}
+
+.ceiling-marker {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: var(--ion-text-color);
+  opacity: 0.65;
+}
+
+.ceiling-scale {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.78rem;
+  color: var(--ion-color-medium);
+}
+
+.ceiling-legend {
+  font-weight: 600;
+}
+
+.swatch {
+  display: inline-block;
+  width: 0.8rem;
+  height: 0.8rem;
+  border-radius: 3px;
+  vertical-align: -0.08rem;
+}
+
+.swatch.already {
+  background: var(--ion-color-primary);
+}
+
+.swatch.planned {
+  background: var(--app-teal);
+}
+
+.near-warning {
+  color: #d98a1f;
+  font-weight: 650;
+}
+
+.ceiling-card details {
+  text-align: left;
+}

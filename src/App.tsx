@@ -20,6 +20,7 @@ import {
   IonToolbar,
 } from '@ionic/react';
 import { AgentPicker } from './components/AgentPicker';
+import { PatientEditor, type PatientState } from './components/PatientEditor';
 import { AGENTS, CLINICAL_DATA_VERSION } from './core/agents';
 import {
   breakdown,
@@ -28,6 +29,7 @@ import {
   dilution,
   maxRecipeVolume,
   type AgeBand,
+  type DoseBreakdown,
   type GivenDose,
   type PatientContext,
   type PatientMode,
@@ -35,7 +37,6 @@ import {
 } from './core/calculator';
 import {
   autoBasis,
-  bmi,
   dosingWeightKg,
   type DosingWeightBasis,
   type Sex,
@@ -43,13 +44,6 @@ import {
 
 type Tab = 'quick' | 'check' | 'about';
 type Step = 1 | 2 | 3 | 4 | 5;
-
-const AGE_BANDS: { id: AgeBand; label: string }[] = [
-  { id: 'under6mo', label: 'Under 6 months' },
-  { id: '6to12mo', label: '6-12 months' },
-  { id: '1to12y', label: '1-12 years' },
-  { id: 'over12y', label: 'Over 12 years' },
-];
 
 let rowId = 0;
 interface DoseRow extends GivenDose {
@@ -99,6 +93,9 @@ export default function App() {
   const [wantedMl, setWantedMl] = useState('');
   const [copied, setCopied] = useState(false);
 
+  const [plannedMode, setPlannedMode] = useState<'rows' | 'recipe'>('rows');
+  const [plannedRecipe, setPlannedRecipe] = useState<Recipe | null>(null);
+  const [plannedRecipeVolume, setPlannedRecipeVolume] = useState('30');
   const [planned, setPlanned] = useState<DoseRow[]>([
     newRow({ agentId: 'levobupivacaine', concentrationPct: 0.25, volumeMl: 20 }),
   ]);
@@ -123,6 +120,20 @@ export default function App() {
           under6Months: mode === 'paediatric' && under6,
         }
       : null;
+
+  const patientState: PatientState = {
+    mode, ageBand, weight, sex, height, basis: effectiveBasis, manualWeight, under6,
+  };
+  const patchPatient = (patch: Partial<PatientState>) => {
+    if (patch.mode !== undefined) setMode(patch.mode);
+    if (patch.ageBand !== undefined) setAgeBand(patch.ageBand);
+    if (patch.weight !== undefined) setWeight(patch.weight);
+    if (patch.sex !== undefined) setSex(patch.sex);
+    if (patch.height !== undefined) setHeight(patch.height);
+    if (patch.basis !== undefined) { setBasis(patch.basis); setBasisTouched(true); }
+    if (patch.manualWeight !== undefined) setManualWeight(patch.manualWeight);
+    if (patch.under6 !== undefined) setUnder6(patch.under6);
+  };
 
   const result = useMemo(
     () =>
@@ -267,105 +278,14 @@ export default function App() {
               {step === 2 && (
                 <section className="panel">
                   <h2>{mode === 'adult' ? 'Weight?' : 'Age and weight?'}</h2>
-                  {mode === 'paediatric' && (
-                    <>
-                      <div className="strength-row">
-                        {AGE_BANDS.map((band) => (
-                          <IonButton
-                            key={band.id}
-                            fill={ageBand === band.id ? 'solid' : 'outline'}
-                            onClick={() => {
-                              setAgeBand(band.id);
-                              setUnder6(band.id === 'under6mo');
-                            }}
-                          >
-                            {band.label}
-                          </IonButton>
-                        ))}
-                      </div>
-                      <IonItem lines="none">
-                        <IonLabel>Under 6 months: halve ceilings</IonLabel>
-                        <IonToggle
-                          checked={under6}
-                          onIonChange={(e) => setUnder6(e.detail.checked)}
-                        />
-                      </IonItem>
-                    </>
-                  )}
-                  <NumField
-                    label="Weight (kg)"
-                    value={weight}
-                    onChange={setWeight}
-                    autoFocus
+                  <PatientEditor
+                    value={patientState}
+                    onChange={patchPatient}
+                    effectiveBasis={effectiveBasis}
+                    dosingKg={dosingKg}
+                    showObese={showObese}
+                    onToggleObese={() => setShowObese(!showObese)}
                   />
-                  {mode === 'adult' && (
-                    <>
-                      <IonButton
-                        fill="clear"
-                        onClick={() => setShowObese(!showObese)}
-                      >
-                        Obese, or use ideal/lean weight?
-                      </IonButton>
-                      {showObese && (
-                        <div>
-                          <div className="strength-row">
-                            {(['male', 'female'] as Sex[]).map((s) => (
-                              <IonButton
-                                key={s}
-                                fill={sex === s ? 'solid' : 'outline'}
-                                onClick={() => setSex(s)}
-                              >
-                                {s === 'male' ? 'Male' : 'Female'}
-                              </IonButton>
-                            ))}
-                          </div>
-                          <NumField
-                            label="Height (cm)"
-                            value={height}
-                            onChange={setHeight}
-                          />
-                          {heightCm && weightKg > 0 && (
-                            <p className="hint">
-                              BMI {bmi(weightKg, heightCm).toFixed(1)}
-                              {bmi(weightKg, heightCm) >= 30 &&
-                                ' — lean weight used by default'}
-                            </p>
-                          )}
-                          <IonSelect
-                            label="Dosing weight basis"
-                            value={effectiveBasis}
-                            onIonChange={(e) => {
-                              setBasis(e.detail.value);
-                              setBasisTouched(true);
-                            }}
-                          >
-                            <IonSelectOption value="actual">Actual weight</IonSelectOption>
-                            <IonSelectOption value="lean">Lean body weight</IonSelectOption>
-                            <IonSelectOption value="ideal">Ideal body weight</IonSelectOption>
-                            <IonSelectOption value="adjusted">Adjusted weight</IonSelectOption>
-                            <IonSelectOption value="manual">Manual</IonSelectOption>
-                          </IonSelect>
-                          {effectiveBasis === 'manual' && (
-                            <NumField
-                              label="Dosing weight (kg)"
-                              value={manualWeight}
-                              onChange={setManualWeight}
-                            />
-                          )}
-                          {heightCm !== undefined && heightCm < 152.4 && (
-                            <p className="hint">
-                              Ideal body weight is extrapolated below 152.4 cm.
-                            </p>
-                          )}
-                        </div>
-                      )}
-                    </>
-                  )}
-                  {dosingKg !== null && (
-                    <p className="hint">
-                      Dosing weight {dosingKg.toFixed(1)} kg
-                    </p>
-                  )}
                   <IonButton
                     expand="block"
                     disabled={dosingKg === null}
@@ -548,63 +468,134 @@ export default function App() {
           )}
 
           {tab === 'check' && (
-            <div className="column panel">
-              <h2>Check a planned volume</h2>
-              <p className="hint">
-                Uses the patient from the quick flow ({mode},{' '}
-                {dosingKg ? `${dosingKg.toFixed(1)} kg dosing weight` : 'no weight yet'}
-                ). Set adult/child and weight there first.
-              </p>
+            <div className="column">
+              <section className="panel">
+                <h2>Check a planned volume</h2>
+                <h3>Patient</h3>
+                <PatientEditor
+                  value={patientState}
+                  onChange={patchPatient}
+                  effectiveBasis={effectiveBasis}
+                  dosingKg={dosingKg}
+                  showMode
+                  showObese={showObese}
+                  onToggleObese={() => setShowObese(!showObese)}
+                />
+              </section>
 
-              <h3>Already given</h3>
-              <DoseRows
-                rows={alreadyGiven}
-                patient={patient}
-                onChange={setAlreadyGiven}
-                editable
-              />
-              <IonButton
-                fill="outline"
-                onClick={() =>
-                  setAlreadyGiven([
-                    ...alreadyGiven,
-                    newRow({
-                      agentId: 'levobupivacaine',
-                      concentrationPct: 0.25,
-                      volumeMl: 20,
-                    }),
-                  ])
-                }
-              >
-                Add already-given dose
-              </IonButton>
+              <section className="panel">
+                <h3>Already given</h3>
+                <DoseRows
+                  rows={alreadyGiven}
+                  patient={patient}
+                  onChange={setAlreadyGiven}
+                  editable
+                />
+                <IonButton
+                  fill="outline"
+                  onClick={() =>
+                    setAlreadyGiven([
+                      ...alreadyGiven,
+                      newRow({
+                        agentId: 'levobupivacaine',
+                        concentrationPct: 0.25,
+                        volumeMl: 20,
+                      }),
+                    ])
+                  }
+                >
+                  Add already-given dose
+                </IonButton>
+              </section>
 
-              <h3>Planned — block or infiltration</h3>
-              <p className="hint">
-                A first or only block, infiltration, or a further dose.
-              </p>
-              <DoseRows
-                rows={planned}
-                patient={patient}
-                onChange={setPlanned}
-                editable
-              />
-              <IonButton
-                fill="outline"
-                onClick={() =>
-                  setPlanned([
-                    ...planned,
-                    newRow({ agentId: 'lidocaine', concentrationPct: 1, volumeMl: 10 }),
-                  ])
-                }
-              >
-                Add planned dose
-              </IonButton>
+              <section className="panel">
+                <h3>Planned — block or infiltration</h3>
+                <p className="hint">
+                  A first or only block, infiltration, or a further dose.
+                  Enter individual doses, or check a volume of a fixed recipe
+                  (including a custom mixture).
+                </p>
+                <IonSegment
+                  value={plannedMode}
+                  onIonChange={(e) =>
+                    setPlannedMode(e.detail.value as 'rows' | 'recipe')
+                  }
+                >
+                  <IonSegmentButton value="rows">
+                    <IonLabel>Individual doses</IonLabel>
+                  </IonSegmentButton>
+                  <IonSegmentButton value="recipe">
+                    <IonLabel>Recipe / mixture</IonLabel>
+                  </IonSegmentButton>
+                </IonSegment>
+
+                {plannedMode === 'rows' ? (
+                  <>
+                    <DoseRows
+                      rows={planned}
+                      patient={patient}
+                      onChange={setPlanned}
+                      editable
+                    />
+                    <IonButton
+                      fill="outline"
+                      onClick={() =>
+                        setPlanned([
+                          ...planned,
+                          newRow({ agentId: 'lidocaine', concentrationPct: 1, volumeMl: 10 }),
+                        ])
+                      }
+                    >
+                      Add planned dose
+                    </IonButton>
+                  </>
+                ) : (
+                  <>
+                    {plannedRecipe ? (
+                      <>
+                        <div className="chips">
+                          <IonChip>{plannedRecipe.label}</IonChip>
+                        </div>
+                        <NumField
+                          label="Planned volume of recipe (mL)"
+                          value={plannedRecipeVolume}
+                          onChange={setPlannedRecipeVolume}
+                        />
+                        <IonButton
+                          fill="clear"
+                          onClick={() => setPlannedRecipe(null)}
+                        >
+                          Choose a different recipe
+                        </IonButton>
+                      </>
+                    ) : (
+                      <AgentPicker onSelect={setPlannedRecipe} />
+                    )}
+                  </>
+                )}
+              </section>
 
               {patient &&
                 (() => {
                   const given = breakdown(alreadyGiven, patient);
-                  const plan = breakdown(planned, patient);
+                  const recipeTotal = plannedRecipe
+                    ? plannedRecipe.components.reduce(
+                        (sum, c) => sum + c.recipeVolumeMl,
+                        0,
+                      )
+                    : 0;
+                  const plannedDoses: GivenDose[] =
+                    plannedMode === 'recipe'
+                      ? plannedRecipe && recipeTotal > 0
+                        ? plannedRecipe.components.map((c) => ({
+                            ...c,
+                            volumeMl:
+                              (c.recipeVolumeMl / recipeTotal) *
+                              Number(plannedRecipeVolume),
+                          }))
+                        : []
+                      : planned;
+                  const plan = breakdown(plannedDoses, patient);
                   if (!given || !plan) {
                     return (
                       <p className="warning">
@@ -613,19 +604,12 @@ export default function App() {
                       </p>
                     );
                   }
-                  const total = given.totalFraction + plan.totalFraction;
                   return (
-                    <div className="check-result">
-                      <p>
-                        Already given {(given.totalFraction * 100).toFixed(1)}%
-                        {' · '}planned {(plan.totalFraction * 100).toFixed(1)}%
-                        {' · '}
-                        <strong>total {(total * 100).toFixed(1)}% of ceiling</strong>
-                      </p>
-                      {total > 1 && (
-                        <p className="warning">Over the combined ceiling.</p>
-                      )}
-                    </div>
+                    <CeilingBar
+                      alreadyFraction={given.totalFraction}
+                      plannedFraction={plan.totalFraction}
+                      rows={[...given.rows, ...plan.rows]}
+                    />
                   );
                 })()}
             </div>
@@ -635,6 +619,77 @@ export default function App() {
         </IonContent>
       </IonPage>
     </IonApp>
+  );
+}
+
+function CeilingBar({
+  alreadyFraction,
+  plannedFraction,
+  rows,
+}: {
+  alreadyFraction: number;
+  plannedFraction: number;
+  rows: DoseBreakdown[];
+}) {
+  const total = alreadyFraction + plannedFraction;
+  const zone = total > 1 ? 'over' : total >= 0.8 ? 'near' : 'within';
+  const scale = 1.2; // bar runs to 120% so overflow is visible
+  const pct = (f: number) => `${Math.min(f / scale, 1) * 100}%`;
+  return (
+    <section className={`panel ceiling-card ${zone}`}>
+      <p className="answer-label">Total dose</p>
+      <p className="ceiling-pct">{(total * 100).toFixed(1)}%</p>
+      <p className="answer-sub">of the combined ceiling</p>
+      <div
+        className="ceiling-bar"
+        role="img"
+        aria-label={`${(total * 100).toFixed(1)} percent of ceiling`}
+      >
+        <div
+          className="ceiling-fill already"
+          style={{ width: pct(alreadyFraction) }}
+        />
+        <div
+          className="ceiling-fill planned"
+          style={{
+            left: pct(alreadyFraction),
+            width: pct(Math.min(plannedFraction, scale - alreadyFraction)),
+          }}
+        />
+        <div className="ceiling-marker" style={{ left: pct(1) }} />
+      </div>
+      <div className="ceiling-scale">
+        <span>0%</span>
+        <span>Ceiling 100%</span>
+        <span>120%</span>
+      </div>
+      <p className="ceiling-legend">
+        <span className="swatch already" /> Already given{' '}
+        {(alreadyFraction * 100).toFixed(1)}%
+        {'   '}
+        <span className="swatch planned" /> Planned{' '}
+        {(plannedFraction * 100).toFixed(1)}%
+      </p>
+      {total > 1 ? (
+        <p className="warning">Over the combined ceiling.</p>
+      ) : total >= 0.8 ? (
+        <p className="near-warning">Close to the ceiling — plan with care.</p>
+      ) : null}
+      <details>
+        <summary>Breakdown</summary>
+        <IonList>
+          {rows.map((row, i) => (
+            <IonItem key={i}>
+              <IonLabel>
+                {componentLabel(row.component)}: {row.volumeMl.toFixed(1)} mL
+                = {row.doseMg.toFixed(1)} mg of {row.ceilingMg.toFixed(0)} mg
+                ceiling ({(row.fraction * 100).toFixed(1)}%)
+              </IonLabel>
+            </IonItem>
+          ))}
+        </IonList>
+      </details>
+    </section>
   );
 }
 
