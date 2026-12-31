@@ -184,10 +184,10 @@ export default function App() {
               onIonChange={(e) => setTab(e.detail.value as Tab)}
             >
               <IonSegmentButton value="quick">
-                <IonLabel>How much can I give?</IonLabel>
+                <IonLabel>Quick answer</IonLabel>
               </IonSegmentButton>
               <IonSegmentButton value="check">
-                <IonLabel>Check a planned volume</IonLabel>
+                <IonLabel>Check</IonLabel>
               </IonSegmentButton>
               <IonSegmentButton value="about">
                 <IonLabel>About</IonLabel>
@@ -211,7 +211,7 @@ export default function App() {
               )}
 
               {step === 1 && (
-                <section>
+                <section className="panel">
                   <h2>Adult or child?</h2>
                   <IonButton
                     expand="block"
@@ -235,7 +235,7 @@ export default function App() {
               )}
 
               {step === 2 && (
-                <section>
+                <section className="panel">
                   <h2>{mode === 'adult' ? 'Weight?' : 'Age and weight?'}</h2>
                   {mode === 'paediatric' && (
                     <>
@@ -347,7 +347,7 @@ export default function App() {
               )}
 
               {step === 3 && (
-                <section>
+                <section className="panel">
                   <h2>Pre-incision LA already given?</h2>
                   <div className="strength-row">
                     <IonButton
@@ -403,7 +403,7 @@ export default function App() {
               )}
 
               {step === 4 && (
-                <section>
+                <section className="panel">
                   <h2>What will be given?</h2>
                   <p className="hint">
                     A mixture recipe fixes the proportions; you will get the
@@ -420,7 +420,7 @@ export default function App() {
               )}
 
               {step === 5 && (
-                <section>
+                <section className="panel">
                   <div className="chips">
                     <IonChip onClick={() => editStep(2)}>
                       {mode === 'adult' ? 'Adult' : 'Child'} ·{' '}
@@ -438,13 +438,15 @@ export default function App() {
 
                   {result && recipe ? (
                     <>
-                      <p className="answer-label">{recipe.label} — give up to</p>
-                      <p className="answer">{result.wholeMl} mL</p>
-                      <p className="hint">
-                        Exact ceiling {result.exactMl.toFixed(1)} mL
-                        {result.alreadyFraction > 0 &&
-                          ` · already given ${(result.alreadyFraction * 100).toFixed(1)}% of ceiling`}
-                      </p>
+                      <div className="answer-card">
+                        <p className="answer-label">{recipe.label} — give up to</p>
+                        <p className="answer">{result.wholeMl} mL</p>
+                        <p className="answer-sub">
+                          Exact ceiling {result.exactMl.toFixed(1)} mL
+                          {result.alreadyFraction > 0 &&
+                            ` · already given ${(result.alreadyFraction * 100).toFixed(1)}% of ceiling`}
+                        </p>
+                      </div>
                       {result.recipeFraction > 1 && (
                         <p className="warning">
                           The full {result.recipeTotalMl} mL recipe is{' '}
@@ -452,13 +454,14 @@ export default function App() {
                           combined ceiling.
                         </p>
                       )}
+                      <p className="picker-label">Plan to this % of ceiling</p>
                       <IonSegment
                         value={String(margin)}
                         onIonChange={(e) => setMargin(Number(e.detail.value))}
                       >
                         {[0.8, 0.9, 1].map((m) => (
                           <IonSegmentButton key={m} value={String(m)}>
-                            <IonLabel>{Math.round(m * 100)}% margin</IonLabel>
+                            <IonLabel>{Math.round(m * 100)}%</IonLabel>
                           </IonSegmentButton>
                         ))}
                       </IonSegment>
@@ -515,7 +518,7 @@ export default function App() {
           )}
 
           {tab === 'check' && (
-            <div className="column">
+            <div className="column panel">
               <h2>Check a planned volume</h2>
               <p className="hint">
                 Uses the patient from the quick flow ({mode},{' '}
@@ -780,7 +783,7 @@ function DoseRows({
 
 function About() {
   return (
-    <div className="column">
+    <div className="column panel">
       <h2>About, ceilings and sources</h2>
       <p>
         For single-shot block and wound infiltration. Ceilings are maximums,

@@ -4,6 +4,73 @@
   --ion-color-primary-contrast: #ffffff;
   --ion-color-primary-shade: #0a5198;
   --ion-color-primary-tint: #246db6;
+  --app-teal: #0e7c86;
+  --app-bg: #eef4f9;
+  --app-surface: #ffffff;
+  --app-border: #d7e5f0;
+  --app-shadow: 0 10px 30px rgba(11, 60, 105, 0.12);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --app-bg: #0d1620;
+    --app-surface: #16222f;
+    --app-border: #26394c;
+    --app-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+    --ion-background-color: #0d1620;
+    --ion-text-color: #e8f1f8;
+    --ion-item-background: #16222f;
+    --ion-card-background: #16222f;
+    --ion-toolbar-background: #0b5cad;
+    --ion-color-medium: #9db4c6;
+  }
+}
+
+/* Header: brand gradient, compact title, pill tabs that never truncate. */
+ion-header ion-toolbar:first-of-type {
+  --background: linear-gradient(120deg, #0b5cad, var(--app-teal));
+  --color: #ffffff;
+}
+
+ion-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+ion-header ion-toolbar:last-of-type {
+  --background: var(--app-surface);
+  --border-width: 0;
+  padding: 0.35rem 0.6rem 0.55rem;
+}
+
+ion-segment {
+  background: var(--app-bg);
+  border: 1px solid var(--app-border);
+  border-radius: 999px;
+  padding: 3px;
+}
+
+ion-segment-button {
+  --border-radius: 999px;
+  --indicator-color: var(--ion-color-primary);
+  --color: var(--ion-text-color);
+  --color-checked: #ffffff;
+  min-width: 0;
+  min-height: 2.4rem;
+  text-transform: none;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+ion-segment-button ion-label {
+  white-space: nowrap;
+  overflow: visible;
+  text-overflow: clip;
+}
+
+ion-content {
+  --background: linear-gradient(180deg, var(--app-bg), var(--app-surface) 130%);
 }
 
 .column {
@@ -11,29 +78,62 @@
   margin: 0 auto;
 }
 
-h2 {
-  font-size: 1.5rem;
-  margin: 0.5rem 0 1rem;
+.panel {
+  background: var(--app-surface);
+  border: 1px solid var(--app-border);
+  border-radius: 20px;
+  box-shadow: var(--app-shadow);
+  padding: 1.1rem 1.1rem 1.25rem;
+  margin-bottom: 1rem;
 }
 
+h2 {
+  font-size: clamp(1.3rem, 5.5vw, 1.55rem);
+  font-weight: 750;
+  margin: 0.25rem 0 1rem;
+}
+
+h3 {
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin: 1.25rem 0 0.5rem;
+}
+
+/* Progress: active step stretches into a pill. */
 .progress {
   display: flex;
   gap: 0.4rem;
   justify-content: center;
+  align-items: center;
   margin: 0.25rem 0 0.75rem;
 }
 
 .dot {
-  width: 0.6rem;
-  height: 0.6rem;
-  border-radius: 50%;
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 999px;
   background: var(--ion-color-medium);
-  opacity: 0.35;
+  opacity: 0.3;
+  transition: width 0.2s ease, opacity 0.2s ease;
 }
 
 .dot.on {
-  background: var(--ion-color-primary);
+  width: 1.5rem;
+  background: linear-gradient(90deg, var(--ion-color-primary), var(--app-teal));
   opacity: 1;
+}
+
+/* Buttons: taller, rounder, unmistakably tappable. */
+ion-button {
+  --border-radius: 14px;
+  min-height: 3.1rem;
+  font-weight: 650;
+  text-transform: none;
+  letter-spacing: 0.01em;
+}
+
+ion-button[expand='block'] {
+  margin: 0.45rem 0;
 }
 
 .agent-section {
@@ -48,50 +148,111 @@ h2 {
 }
 
 .strength-row ion-button {
-  flex: 1 1 auto;
+  flex: 1 1 28%;
+  --border-radius: 999px;
 }
 
 .picker-label {
-  margin: 0.75rem 0 0.25rem;
-  font-weight: 600;
+  margin: 0.9rem 0 0.25rem;
+  font-weight: 650;
 }
 
 .custom-strength {
   display: inline-flex;
   align-items: center;
   gap: 0.25rem;
+  flex: 1 1 45%;
 }
 
 .custom-strength ion-input {
-  width: 6.5rem;
-  border: 1px solid var(--ion-color-medium);
-  border-radius: 0.5rem;
-  padding: 0 0.5rem;
+  border: 1px solid var(--app-border);
+  border-radius: 999px;
+  padding: 0 0.7rem;
+  background: var(--app-bg);
 }
 
+/* Breast mix: the one-tap preset stands out. */
 .breast-card {
-  border: 2px solid var(--ion-color-primary);
+  margin: 0 0 1rem;
+  border-radius: 18px;
+  border: 2px solid transparent;
+  background:
+    linear-gradient(var(--app-surface), var(--app-surface)) padding-box,
+    linear-gradient(120deg, var(--ion-color-primary), var(--app-teal)) border-box;
+  box-shadow: var(--app-shadow);
 }
 
+.breast-card ion-card-title {
+  font-weight: 800;
+  color: var(--ion-color-primary);
+}
+
+/* Inputs read as fields, not list rows. */
+ion-item {
+  --border-radius: 14px;
+  --padding-start: 0.8rem;
+  margin: 0.45rem 0;
+}
+
+.panel ion-item {
+  --background: var(--app-bg);
+  border: 1px solid var(--app-border);
+}
+
+ion-list {
+  background: transparent;
+}
+
+/* Summary chips: tinted, tappable, wrap instead of truncating. */
 .chips {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.4rem;
+  gap: 0.45rem;
+  margin-bottom: 1rem;
+}
+
+.chips ion-chip {
+  --background: rgba(var(--ion-color-primary-rgb), 0.12);
+  --color: var(--ion-color-primary);
+  font-weight: 650;
+  height: auto;
+  min-height: 2rem;
+  white-space: normal;
+}
+
+@media (prefers-color-scheme: dark) {
+  .chips ion-chip {
+    --color: #9fd0f5;
+  }
+}
+
+/* The answer is the hero. */
+.answer-card {
+  text-align: center;
+  color: #ffffff;
+  background: linear-gradient(135deg, #0b5cad, var(--app-teal));
+  border-radius: 22px;
+  box-shadow: var(--app-shadow);
+  padding: 1.4rem 1rem 1.2rem;
   margin-bottom: 1rem;
 }
 
 .answer-label {
-  text-align: center;
-  margin-bottom: 0;
+  margin: 0;
+  font-weight: 650;
+  opacity: 0.92;
 }
 
 .answer {
-  text-align: center;
-  font-size: 4.5rem;
-  font-weight: 800;
+  font-size: clamp(3.4rem, 17vw, 5rem);
+  font-weight: 850;
   line-height: 1.05;
-  margin: 0.25rem 0;
-  color: var(--ion-color-primary);
+  margin: 0.2rem 0;
+}
+
+.answer-sub {
+  margin: 0;
+  opacity: 0.92;
 }
 
 .hint {
@@ -100,7 +261,7 @@ h2 {
 
 .warning {
   color: var(--ion-color-danger);
-  font-weight: 600;
+  font-weight: 650;
 }
 
 .dose-row,
@@ -111,14 +272,22 @@ h2 {
 
 details {
   margin: 1rem 0;
+  border: 1px solid var(--app-border);
+  border-radius: 14px;
+  padding: 0.7rem 0.9rem;
+  background: var(--app-bg);
 }
 
 summary {
   cursor: pointer;
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .check-result {
   margin-top: 1rem;
   font-size: 1.1rem;
+  border: 1px solid var(--app-border);
+  border-radius: 14px;
+  padding: 0.8rem 1rem;
+  background: var(--app-bg);
 }
