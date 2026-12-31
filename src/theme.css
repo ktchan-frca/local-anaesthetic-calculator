@@ -5,10 +5,10 @@
   --ion-color-primary-shade: #0a5198;
   --ion-color-primary-tint: #246db6;
   --app-teal: #0e7c86;
-  --app-bg: #eef4f9;
-  --app-surface: #ffffff;
-  --app-border: #d7e5f0;
-  --app-shadow: 0 10px 30px rgba(11, 60, 105, 0.12);
+  --app-bg: #f7f5ee;
+  --app-surface: #fffdf8;
+  --app-border: #ddd6c7;
+  --app-shadow: 0 6px 20px rgba(38, 36, 31, 0.08);
 }
 
 :root[data-theme='dark'] {
@@ -515,4 +515,39 @@ ion-action-sheet .action-sheet-button {
     --color: #e8f1f8;
     --button-color: #7db3dd;
   }
+}
+
+
+/* Editorial refinement (inspired by textbook-style clinical references):
+   serif display headings, letterspaced eyebrows, hairline rules, restraint.
+   The brand gradient is reserved for the header, hero answer and icon. */
+h2, ion-card-title {
+  font-family: Georgia, 'Times New Roman', 'Songti SC', serif;
+  font-weight: 600;
+  letter-spacing: 0.005em;
+}
+
+h3 {
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--ion-color-primary);
+  border-top: 1px solid var(--app-border);
+  padding-top: 0.9rem;
+}
+
+.panel > h3:first-child,
+.panel > h2 + h3 {
+  border-top: none;
+  padding-top: 0;
+}
+
+.eyebrow {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: var(--app-teal);
+  margin: 0 0 0.25rem;
 }

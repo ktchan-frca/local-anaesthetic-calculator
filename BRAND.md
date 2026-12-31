@@ -27,8 +27,8 @@ new hue family.
 | Brand gradient | `linear-gradient(120deg, #0b5cad, #0e7c86)` | Header, answer hero, selected segment, icon background |
 | Amber | `#e8a13a` | Caution / near-limit (80-100% of a ceiling) |
 | Danger | Ionic danger red | Over-limit only |
-| Light background | `#eef4f9` | App background, light mode |
-| Light surface | `#ffffff` | Cards, light mode |
+| Light background | `#f7f5ee` | Warm paper app background, light mode |
+| Light surface | `#fffdf8` | Cards, light mode |
 | Dark background | `#0d1620` | App background, dark mode |
 | Dark surface | `#16222f` | Cards, dark mode |
 | Dark overlay | `#1b2a3a` | Dialogs/popovers, dark mode |
@@ -72,3 +72,23 @@ amber = near, red = over. Never use red decoratively.
   sources. Numbers rounded in the conservative direction.
 - No patient data stored, works offline, theme preference is the only
   on-device storage.
+
+## Design inspiration
+
+Reference: NTF Anaesthesia regional blocks app (regional.anantf.com),
+noted by KT 31 Dec 2026 as professional, clean, modern and brandable.
+What we take from it is the editorial discipline, not its identity
+(warm neutrals + burgundy + serif monogram is theirs):
+
+- Textbook typography: serif display headings, sans UI text, small
+  uppercase letterspaced eyebrows/section labels, hairline rules.
+- Restraint: one accent for state and wayfinding, generous whitespace,
+  minimal shadows/gradients — the brand gradient is reserved for the
+  header, hero answer, selected segment and icon.
+- Ruled lists and chapter-like structure for reference content; cards
+  only where the content is a tool (inputs, hero answer).
+- Quiet footer with authorship, version and contact; modern behaviours
+  (sticky toolbar, persistent preferences, instant search) without
+  visual noise.
+- A compact ownable mark (our syringe-and-gauge glyph) contrasting with
+  an otherwise muted interface.
