@@ -17,7 +17,9 @@ import './theme.css';
 
 import App from './App';
 
-setupIonicReact();
+// iOS mode everywhere: pill segments, native-style toggles and buttons,
+// so the PWA feels like a mobile app on any platform.
+setupIonicReact({ mode: 'ios' });
 registerSW({ immediate: true });
 
 createRoot(document.getElementById('root')!).render(

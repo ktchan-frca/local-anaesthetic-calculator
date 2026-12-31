@@ -6,6 +6,7 @@ import {
   IonChip,
   IonContent,
   IonHeader,
+  IonIcon,
   IonInput,
   IonItem,
   IonLabel,
@@ -19,6 +20,7 @@ import {
   IonToggle,
   IonToolbar,
 } from '@ionic/react';
+import { moonOutline } from 'ionicons/icons';
 import { AgentPicker } from './components/AgentPicker';
 import { PatientEditor, type PatientState } from './components/PatientEditor';
 import { AGENTS, CLINICAL_DATA_VERSION } from './core/agents';
@@ -68,10 +70,16 @@ export default function App() {
     }
   }, [theme]);
 
-  const cycleTheme = () =>
-    setTheme(theme === 'auto' ? 'dark' : theme === 'dark' ? 'light' : 'auto');
-  const themeLabel =
-    theme === 'auto' ? 'Theme: Auto' : theme === 'dark' ? 'Theme: Dark' : 'Theme: Light';
+  const [systemDark, setSystemDark] = useState(
+    () => window.matchMedia('(prefers-color-scheme: dark)').matches,
+  );
+  useEffect(() => {
+    const mq = window.matchMedia('(prefers-color-scheme: dark)');
+    const onChange = (e: MediaQueryListEvent) => setSystemDark(e.matches);
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
+  const darkOn = theme === 'dark' || (theme === 'auto' && systemDark);
   const [step, setStep] = useState<Step>(1);
   const [returnToAnswer, setReturnToAnswer] = useState(false);
 
@@ -209,14 +217,16 @@ export default function App() {
           <IonToolbar>
             <IonTitle>Local Anaesthetic Calculator</IonTitle>
             <IonButtons slot="end">
-              <IonButton
-                className="theme-button"
-                fill="clear"
-                onClick={cycleTheme}
-                aria-label="Cycle colour theme: auto, dark, light"
-              >
-                {themeLabel}
-              </IonButton>
+              <div className="theme-toggle">
+                <IonIcon icon={moonOutline} aria-hidden="true" />
+                <IonToggle
+                  checked={darkOn}
+                  aria-label="Dark mode"
+                  onIonChange={(e) =>
+                    setTheme(e.detail.checked ? 'dark' : 'light')
+                  }
+                />
+              </div>
             </IonButtons>
           </IonToolbar>
           <IonToolbar>
@@ -615,7 +625,7 @@ export default function App() {
             </div>
           )}
 
-          {tab === 'about' && <About />}
+          {tab === 'about' && <About theme={theme} onTheme={setTheme} />}
         </IonContent>
       </IonPage>
     </IonApp>
@@ -866,10 +876,31 @@ function DoseRows({
   );
 }
 
-function About() {
+function About({
+  theme,
+  onTheme,
+}: {
+  theme: 'auto' | 'light' | 'dark';
+  onTheme: (t: 'auto' | 'light' | 'dark') => void;
+}) {
   return (
     <div className="column panel">
       <h2>About, ceilings and sources</h2>
+      <h3>Appearance</h3>
+      <IonSegment
+        value={theme}
+        onIonChange={(e) => onTheme(e.detail.value as 'auto' | 'light' | 'dark')}
+      >
+        <IonSegmentButton value="auto">
+          <IonLabel>Auto</IonLabel>
+        </IonSegmentButton>
+        <IonSegmentButton value="light">
+          <IonLabel>Light</IonLabel>
+        </IonSegmentButton>
+        <IonSegmentButton value="dark">
+          <IonLabel>Dark</IonLabel>
+        </IonSegmentButton>
+      </IonSegment>
       <p>
         For single-shot block and wound infiltration. Ceilings are maximums,
         not targets and not a guarantee of safety — toxicity can occur below

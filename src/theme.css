@@ -67,6 +67,7 @@ ion-segment {
 ion-segment-button {
   --border-radius: 999px;
   --indicator-color: var(--ion-color-primary);
+  --background-checked: linear-gradient(120deg, #0b5cad, var(--app-teal));
   --color: var(--ion-text-color);
   --color-checked: #ffffff;
   min-width: 0;
@@ -87,11 +88,20 @@ ion-segment-button.segment-button-checked {
   --color-checked: #ffffff;
 }
 
-.theme-button {
-  --color: #ffffff;
-  min-height: 2.2rem;
-  font-size: 0.8rem;
-  white-space: nowrap;
+.theme-toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: #ffffff;
+  font-size: 1.15rem;
+  padding-right: 0.4rem;
+}
+
+.theme-toggle ion-toggle {
+  --track-background: rgba(255, 255, 255, 0.35);
+  --track-background-checked: var(--app-teal);
+  --handle-background: #ffffff;
+  --handle-background-checked: #ffffff;
 }
 
 ion-segment-button ion-label {
@@ -444,4 +454,22 @@ summary {
 
 .ceiling-card details {
   text-align: left;
+}
+
+
+/* Native mobile feel. */
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+    'Helvetica Neue', Arial, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-font-smoothing: antialiased;
+  overscroll-behavior-y: none;
+}
+
+ion-button {
+  --box-shadow: none;
+}
+
+ion-button[fill='solid'] {
+  --box-shadow: 0 6px 16px rgba(11, 92, 173, 0.28);
 }
