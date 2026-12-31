@@ -99,7 +99,6 @@ export default function App() {
   const [recipe, setRecipe] = useState<Recipe | null>(null);
   const [margin, setMargin] = useState(1);
   const [wantedMl, setWantedMl] = useState('');
-  const [copied, setCopied] = useState(false);
 
   const [plannedMode, setPlannedMode] = useState<'rows' | 'recipe'>('rows');
   const [plannedRecipe, setPlannedRecipe] = useState<Recipe | null>(null);
@@ -153,7 +152,6 @@ export default function App() {
 
   const goTo = (s: Step) => {
     setStep(s);
-    setCopied(false);
   };
   const advance = (s: Step) => {
     if (returnToAnswer && recipe) {
@@ -181,34 +179,6 @@ export default function App() {
     setReturnToAnswer(false);
   };
 
-  const summaryText = () => {
-    if (!patient || !recipe || !result) return '';
-    const lines = [
-      `Local anaesthetic calculator (${CLINICAL_DATA_VERSION})`,
-      `${mode === 'adult' ? 'Adult' : 'Child'}, dosing weight ${patient.dosingWeightKg.toFixed(1)} kg, plan to ${Math.round(margin * 100)}% of ceiling`,
-    ];
-    if (alreadyGiven.length > 0) {
-      lines.push(
-        `Already given: ${alreadyGiven
-          .map((d) => `${componentLabel(d)} ${d.volumeMl} mL`)
-          .join('; ')} (${(result.alreadyFraction * 100).toFixed(1)}% of ceiling)`,
-      );
-    }
-    lines.push(
-      `${recipe.label}: give up to ${result.wholeMl} mL (exact ceiling ${result.exactMl.toFixed(1)} mL)`,
-    );
-    lines.push('Ceilings are not targets; check against SmPC/BNF and local policy.');
-    return lines.join('\n');
-  };
-
-  const copySummary = async () => {
-    try {
-      await navigator.clipboard.writeText(summaryText());
-      setCopied(true);
-    } catch {
-      setCopied(false);
-    }
-  };
 
   return (
     <IonApp>
@@ -460,9 +430,6 @@ export default function App() {
                           ) : null;
                         })()}
 
-                      <IonButton expand="block" fill="outline" onClick={copySummary}>
-                        {copied ? 'Copied' : 'Copy summary'}
-                      </IonButton>
                       <IonButton expand="block" fill="clear" onClick={startAgain}>
                         Start again
                       </IonButton>
