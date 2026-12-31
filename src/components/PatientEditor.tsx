@@ -96,7 +96,7 @@ export function PatientEditor({
       )}
 
       <IonItem>
-        <IonInput
+        <IonInput className="field-input"
           label="Weight (kg)"
           labelPlacement="stacked"
           type="number"
@@ -125,7 +125,7 @@ export function PatientEditor({
                 ))}
               </div>
               <IonItem>
-                <IonInput
+                <IonInput className="field-input"
                   label="Height (cm)"
                   labelPlacement="stacked"
                   type="number"
@@ -154,7 +154,7 @@ export function PatientEditor({
               </IonSelect>
               {effectiveBasis === 'manual' && (
                 <IonItem>
-                  <IonInput
+                  <IonInput className="field-input"
                     label="Dosing weight (kg)"
                     labelPlacement="stacked"
                     type="number"

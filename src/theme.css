@@ -647,3 +647,28 @@ ion-button[disabled] {
   padding: 0.55rem 0.4rem;
   vertical-align: top;
 }
+
+/* Circled-area fixes: boxed numeric inputs, Other % padding, scale labels. */
+.field-input {
+  --background: var(--app-bg);
+  --padding-start: 0.9rem;
+  --padding-end: 0.9rem;
+  --padding-top: 0.65rem;
+  --padding-bottom: 0.65rem;
+  border: 1.5px solid var(--app-border);
+  border-radius: 14px;
+  margin: 0.5rem 0;
+}
+
+.field-input:focus-within {
+  border-color: var(--ion-color-primary);
+}
+
+.custom-strength ion-input {
+  --padding-start: 1rem;
+  --padding-end: 0.6rem;
+}
+
+.ceiling-scale-100 {
+  transform: translateX(-92%);
+}

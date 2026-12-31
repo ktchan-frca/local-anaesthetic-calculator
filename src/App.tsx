@@ -703,7 +703,7 @@ function NumField({
 }) {
   return (
     <IonItem>
-      <IonInput
+      <IonInput className="field-input"
         label={label}
         labelPlacement="stacked"
         type="number"
@@ -758,14 +758,14 @@ function DoseRows({
                 </IonSelect>
                 {row.agentId === 'custom' && (
                   <>
-                    <IonInput
+                    <IonInput className="field-input"
                       label="Name"
                       value={row.customName ?? ''}
                       onIonInput={(e) =>
                         update(row.id, { customName: e.detail.value ?? '' })
                       }
                     />
-                    <IonInput
+                    <IonInput className="field-input"
                       label="Ceiling mg/kg"
                       type="number"
                       inputMode="decimal"
@@ -779,7 +779,7 @@ function DoseRows({
                         })
                       }
                     />
-                    <IonInput
+                    <IonInput className="field-input"
                       label="Cap mg"
                       type="number"
                       inputMode="decimal"
@@ -827,7 +827,7 @@ function DoseRows({
             ) : (
               <IonLabel>{componentLabel(row)}</IonLabel>
             )}
-            <IonInput
+            <IonInput className="field-input"
               label="Volume (mL)"
               type="number"
               inputMode="decimal"
