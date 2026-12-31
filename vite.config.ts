@@ -11,8 +11,8 @@ export default defineConfig({
     VitePWA({
       registerType: 'autoUpdate',
       manifest: {
-        name: 'LA Max — Local Anaesthetic Calculator',
-        short_name: 'LA Max',
+        name: 'LA Calc — Local Anaesthetic Calculator',
+        short_name: 'LA Calc',
         description:
           'Quickly calculate how much local anaesthetic can be given, by agent or mixture.',
         theme_color: '#0b5cad',

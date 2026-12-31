@@ -1,13 +1,13 @@
 # Brand system — clinical/educational app suite
 
-Working brand for LA Max and future sibling apps. The aim: every app feels
+Working brand for LA Calc and future sibling apps. The aim: every app feels
 like it came from the same family — calm, clinical, fast to read at the end
 of a case — without needing a designer for each one.
 
 ## Naming
 
 - Short, memorable product name first, descriptive subtitle second:
-  **LA Max** — *Local Anaesthetic Calculator*.
+  **LA Calc** — *Local Anaesthetic Calculator*.
 - Pattern for siblings: two syllables, says what it does, no "calculator"
   in the short name (e.g. a fluid app might be "Fluids+", a scores app
   "ScoreKit"). The header and home-screen name use the short name; the

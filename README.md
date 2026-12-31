@@ -1,4 +1,4 @@
-# LA Max — Local Anaesthetic Calculator
+# LA Calc — Local Anaesthetic Calculator
 
 A handy tool to quickly tell the surgeon how much LA they can use.
 
