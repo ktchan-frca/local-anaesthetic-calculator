@@ -234,7 +234,7 @@ function CustomMixtureBuilder({ onSelect }: { onSelect: (r: Recipe) => void }) {
         {rows.map((row, i) => (
           <IonItem key={i} lines="full">
             <div className="mixture-row">
-              <IonSelect
+              <IonSelect interface="popover"
                 label="Agent"
                 value={row.agentId}
                 onIonChange={(e) => update(i, { agentId: e.detail.value })}

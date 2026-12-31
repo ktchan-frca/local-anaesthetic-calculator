@@ -141,7 +141,7 @@ export function PatientEditor({
                     ' — lean weight used by default'}
                 </p>
               )}
-              <IonSelect
+              <IonSelect interface="popover"
                 label="Dosing weight basis"
                 value={effectiveBasis}
                 onIonChange={(e) => onChange({ basis: e.detail.value })}

@@ -592,3 +592,58 @@ ion-button[disabled] {
 .swatch.planned.over {
   background: var(--ion-color-danger);
 }
+
+/* Sticky Check verdict, About callout and ceilings table. */
+.sticky-verdict {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  font-weight: 750;
+  color: #ffffff;
+  background: linear-gradient(120deg, #0b5cad, var(--app-teal));
+  border-radius: 14px;
+  padding: 0.7rem 1rem;
+  margin-bottom: 1rem;
+  box-shadow: var(--app-shadow);
+}
+
+.sticky-verdict.near {
+  background: linear-gradient(120deg, #d98a1f, #e8a13a);
+}
+
+.sticky-verdict.over {
+  background: linear-gradient(120deg, #c0392b, var(--ion-color-danger));
+}
+
+.callout {
+  border-left: 5px solid #e8a13a;
+  background: var(--app-bg);
+  border-radius: 0 14px 14px 0;
+  padding: 0.8rem 1rem;
+  margin: 1rem 0;
+}
+
+.ceilings-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+
+.ceilings-table th {
+  text-align: left;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--ion-color-medium);
+  border-bottom: 2px solid var(--app-border);
+  padding: 0.45rem 0.4rem;
+}
+
+.ceilings-table td {
+  border-bottom: 1px solid var(--app-border);
+  padding: 0.55rem 0.4rem;
+  vertical-align: top;
+}

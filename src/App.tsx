@@ -147,6 +147,27 @@ export default function App() {
     if (patch.under6 !== undefined) setUnder6(patch.under6);
   };
 
+  const checkGiven = patient ? breakdown(alreadyGiven, patient) : null;
+  const plannedRecipeTotal = plannedRecipe
+    ? plannedRecipe.components.reduce((sum, c) => sum + c.recipeVolumeMl, 0)
+    : 0;
+  const plannedDoses: GivenDose[] =
+    plannedMode === 'recipe'
+      ? plannedRecipe && plannedRecipeTotal > 0
+        ? plannedRecipe.components.map((c) => ({
+            ...c,
+            volumeMl:
+              (c.recipeVolumeMl / plannedRecipeTotal) *
+              Number(plannedRecipeVolume),
+          }))
+        : []
+      : planned;
+  const checkPlan = patient ? breakdown(plannedDoses, patient) : null;
+  const checkTotal =
+    checkGiven && checkPlan
+      ? checkGiven.totalFraction + checkPlan.totalFraction
+      : null;
+
   const result = useMemo(
     () =>
       patient && recipe
@@ -453,6 +474,22 @@ export default function App() {
 
           {tab === 'check' && (
             <div className="column">
+              {checkTotal !== null && (
+                <div
+                  className={`sticky-verdict ${
+                    checkTotal > 1 ? 'over' : checkTotal >= 0.8 ? 'near' : 'within'
+                  }`}
+                >
+                  <span>Total {(checkTotal * 100).toFixed(1)}% of ceiling</span>
+                  <span>
+                    {checkTotal > 1
+                      ? 'Over ceiling'
+                      : checkTotal >= 0.8
+                        ? 'Close to ceiling'
+                        : 'Within ceiling'}
+                  </span>
+                </div>
+              )}
               <section className="panel">
                 <h2>Check a planned volume</h2>
                 <h3>Patient</h3>
@@ -560,42 +597,18 @@ export default function App() {
               </section>
 
               {patient &&
-                (() => {
-                  const given = breakdown(alreadyGiven, patient);
-                  const recipeTotal = plannedRecipe
-                    ? plannedRecipe.components.reduce(
-                        (sum, c) => sum + c.recipeVolumeMl,
-                        0,
-                      )
-                    : 0;
-                  const plannedDoses: GivenDose[] =
-                    plannedMode === 'recipe'
-                      ? plannedRecipe && recipeTotal > 0
-                        ? plannedRecipe.components.map((c) => ({
-                            ...c,
-                            volumeMl:
-                              (c.recipeVolumeMl / recipeTotal) *
-                              Number(plannedRecipeVolume),
-                          }))
-                        : []
-                      : planned;
-                  const plan = breakdown(plannedDoses, patient);
-                  if (!given || !plan) {
-                    return (
-                      <p className="warning">
-                        Some rows cannot be evaluated — check strengths,
-                        volumes and custom-agent ceilings.
-                      </p>
-                    );
-                  }
-                  return (
-                    <CeilingBar
-                      alreadyFraction={given.totalFraction}
-                      plannedFraction={plan.totalFraction}
-                      rows={[...given.rows, ...plan.rows]}
-                    />
-                  );
-                })()}
+                (checkGiven && checkPlan ? (
+                  <CeilingBar
+                    alreadyFraction={checkGiven.totalFraction}
+                    plannedFraction={checkPlan.totalFraction}
+                    rows={[...checkGiven.rows, ...checkPlan.rows]}
+                  />
+                ) : (
+                  <p className="warning">
+                    Some rows cannot be evaluated — check strengths, volumes
+                    and custom-agent ceilings.
+                  </p>
+                ))}
             </div>
           )}
 
@@ -725,7 +738,7 @@ function DoseRows({
           <div className="dose-row">
             {editable ? (
               <>
-                <IonSelect
+                <IonSelect interface="popover"
                   label="Agent"
                   value={row.agentId}
                   onIonChange={(e) =>
@@ -875,6 +888,11 @@ function About({
           <IonLabel>Dark</IonLabel>
         </IonSegmentButton>
       </IonSegment>
+      <div className="callout">
+        <strong>Read first.</strong> Ceilings are maximums, not targets and
+        not a guarantee of safety. Not for neuraxial, Bier block, liposomal
+        bupivacaine, infusions or topical dosing.
+      </div>
       <p>
         For single-shot block and wound infiltration. Ceilings are maximums,
         not targets and not a guarantee of safety — toxicity can occur below
@@ -921,11 +939,22 @@ function About({
       </p>
       <h3>Sources</h3>
       <p>
-        Ceilings follow UK practice as described in the BNF and the individual
-        product SmPCs; dosing weight uses Devine ideal body weight and
-        Janmahasatian lean body weight. Check against the current SmPC/BNF and
-        local policy before use. Clinical data version {CLINICAL_DATA_VERSION}
-        .
+        Ceilings follow UK practice as described in the{' '}
+        <a href="https://bnf.nice.org.uk/" target="_blank" rel="noreferrer">
+          BNF
+        </a>{' '}
+        and the individual product{' '}
+        <a
+          href="https://www.medicines.org.uk/emc"
+          target="_blank"
+          rel="noreferrer"
+        >
+          SmPCs (eMC)
+        </a>
+        ; dosing weight uses Devine ideal body weight and Janmahasatian lean
+        body weight. Check against the current SmPC/BNF and local policy
+        before use. Clinical data version {CLINICAL_DATA_VERSION} (31 Dec
+        2026).
       </p>
     </div>
   );
