@@ -672,3 +672,21 @@ ion-button[disabled] {
 .ceiling-scale-100 {
   transform: translateX(-92%);
 }
+
+/* Breast-mix card: sans title matching buttons, one recipe agent per line. */
+.breast-card ion-card-title {
+  font-family: inherit;
+  font-size: 1.35rem;
+  font-weight: 650;
+  letter-spacing: 0;
+}
+
+.breast-recipe {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  margin-top: 0.35rem;
+  font-size: clamp(0.72rem, 3.4vw, 0.85rem);
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+}

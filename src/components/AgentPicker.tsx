@@ -2,7 +2,6 @@ import { useState } from 'react';
 import {
   IonButton,
   IonCard,
-  IonCardContent,
   IonCardHeader,
   IonCardSubtitle,
   IonCardTitle,
@@ -130,12 +129,11 @@ export function AgentPicker({ onSelect, showBreastMix = true }: Props) {
         >
           <IonCardHeader>
             <IonCardTitle>Breast mix</IonCardTitle>
-            <IonCardSubtitle>
-              15 mL lidocaine 2% with adrenaline 1:200,000 + 15 mL bupivacaine
-              0.25%
+            <IonCardSubtitle className="breast-recipe">
+              <span>15 mL lidocaine 2% + adrenaline 1:200,000</span>
+              <span>15 mL bupivacaine 0.25%</span>
             </IonCardSubtitle>
           </IonCardHeader>
-          <IonCardContent>One tap to the maximum volume.</IonCardContent>
         </IonCard>
       )}
 
