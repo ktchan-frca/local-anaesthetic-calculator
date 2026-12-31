@@ -215,7 +215,7 @@ export default function App() {
       <IonPage>
         <IonHeader>
           <IonToolbar>
-            <IonTitle>Local Anaesthetic Calculator</IonTitle>
+            <IonTitle>LA Max</IonTitle>
             <IonButtons slot="end">
               <div className="theme-toggle">
                 <IonIcon icon={moonOutline} aria-hidden="true" />

@@ -473,3 +473,46 @@ ion-button {
 ion-button[fill='solid'] {
   --box-shadow: 0 6px 16px rgba(11, 92, 173, 0.28);
 }
+
+
+/* Overlays (select dialogs, popovers, action sheets) follow the theme.
+   Ionic's alert keeps a light background unless told otherwise, which made
+   unselected options invisible in dark mode. */
+ion-alert,
+ion-popover,
+ion-action-sheet,
+ion-modal,
+ion-select-popover {
+  --background: var(--app-surface);
+  --color: var(--ion-text-color, #1a2b3c);
+  --button-color: var(--ion-color-primary);
+}
+
+ion-alert .alert-radio-label,
+ion-alert .alert-checkbox-label,
+ion-alert .alert-title,
+ion-alert .alert-message,
+ion-popover ion-item,
+ion-action-sheet .action-sheet-button {
+  color: var(--ion-text-color, #1a2b3c);
+}
+
+:root[data-theme='dark'] ion-alert,
+:root[data-theme='dark'] ion-popover,
+:root[data-theme='dark'] ion-action-sheet,
+:root[data-theme='dark'] ion-modal {
+  --background: #1b2a3a;
+  --color: #e8f1f8;
+  --button-color: #7db3dd;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) ion-alert,
+  :root:not([data-theme='light']) ion-popover,
+  :root:not([data-theme='light']) ion-action-sheet,
+  :root:not([data-theme='light']) ion-modal {
+    --background: #1b2a3a;
+    --color: #e8f1f8;
+    --button-color: #7db3dd;
+  }
+}
