@@ -1,7 +1,8 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import {
   IonApp,
   IonButton,
+  IonButtons,
   IonChip,
   IonContent,
   IonHeader,
@@ -58,6 +59,25 @@ const newRow = (dose: GivenDose): DoseRow => ({ ...dose, id: ++rowId });
 
 export default function App() {
   const [tab, setTab] = useState<Tab>('quick');
+  const [theme, setTheme] = useState<'auto' | 'light' | 'dark'>(() => {
+    const saved = localStorage.getItem('la-theme');
+    return saved === 'light' || saved === 'dark' ? saved : 'auto';
+  });
+
+  useEffect(() => {
+    if (theme === 'auto') {
+      delete document.documentElement.dataset.theme;
+      localStorage.removeItem('la-theme');
+    } else {
+      document.documentElement.dataset.theme = theme;
+      localStorage.setItem('la-theme', theme);
+    }
+  }, [theme]);
+
+  const cycleTheme = () =>
+    setTheme(theme === 'auto' ? 'dark' : theme === 'dark' ? 'light' : 'auto');
+  const themeLabel =
+    theme === 'auto' ? 'Theme: Auto' : theme === 'dark' ? 'Theme: Dark' : 'Theme: Light';
   const [step, setStep] = useState<Step>(1);
   const [returnToAnswer, setReturnToAnswer] = useState(false);
 
@@ -177,6 +197,16 @@ export default function App() {
         <IonHeader>
           <IonToolbar>
             <IonTitle>Local Anaesthetic Calculator</IonTitle>
+            <IonButtons slot="end">
+              <IonButton
+                className="theme-button"
+                fill="clear"
+                onClick={cycleTheme}
+                aria-label="Cycle colour theme: auto, dark, light"
+              >
+                {themeLabel}
+              </IonButton>
+            </IonButtons>
           </IonToolbar>
           <IonToolbar>
             <IonSegment

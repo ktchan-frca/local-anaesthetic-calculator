@@ -11,8 +11,21 @@
   --app-shadow: 0 10px 30px rgba(11, 60, 105, 0.12);
 }
 
+:root[data-theme='dark'] {
+  --app-bg: #0d1620;
+  --app-surface: #16222f;
+  --app-border: #26394c;
+  --app-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+  --ion-background-color: #0d1620;
+  --ion-text-color: #e8f1f8;
+  --ion-item-background: #16222f;
+  --ion-card-background: #16222f;
+  --ion-toolbar-background: #0b5cad;
+  --ion-color-medium: #9db4c6;
+}
+
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme='light']) {
     --app-bg: #0d1620;
     --app-surface: #16222f;
     --app-border: #26394c;
@@ -61,6 +74,24 @@ ion-segment-button {
   text-transform: none;
   font-size: 0.88rem;
   font-weight: 600;
+}
+
+ion-segment-button::part(indicator-background) {
+  background: linear-gradient(120deg, var(--ion-color-primary), var(--app-teal));
+  border-radius: 999px;
+  box-shadow: 0 4px 12px rgba(11, 92, 173, 0.35);
+}
+
+ion-segment-button.segment-button-checked {
+  --color: #ffffff;
+  --color-checked: #ffffff;
+}
+
+.theme-button {
+  --color: #ffffff;
+  min-height: 2.2rem;
+  font-size: 0.8rem;
+  white-space: nowrap;
 }
 
 ion-segment-button ion-label {
@@ -220,8 +251,12 @@ ion-list {
   white-space: normal;
 }
 
+:root[data-theme='dark'] .chips ion-chip {
+    --color: #9fd0f5;
+  }
+
 @media (prefers-color-scheme: dark) {
-  .chips ion-chip {
+  :root:not([data-theme='light']) .chips ion-chip {
     --color: #9fd0f5;
   }
 }

@@ -63,7 +63,13 @@ npm run preview    # preview the production build
 
 `npm run build` produces a static site in `dist/` with a relative base, so
 it can be hosted from a domain root or a sub-path (for example GitHub
-Pages). The PWA is installable and works offline after first load.
+Pages). Publish the contents of `dist/`, not the repository root.
+
+Served over HTTPS, the app is installable: the build generates the manifest
+(with 192/512 PNG icons rendered from `public/icon.svg`) and a service
+worker that precaches the app for offline use. Chromium browsers offer an
+install prompt; on iOS, use Share -> Add to Home Screen. Only the theme
+preference is stored on-device; no patient data is stored.
 
 ## Licence
 
