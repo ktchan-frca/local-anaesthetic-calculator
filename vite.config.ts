@@ -1,0 +1,37 @@
+import react from '@vitejs/plugin-react';
+import { defineConfig } from 'vite';
+import { VitePWA } from 'vite-plugin-pwa';
+
+// Relative base so the same build works from a domain root, a GitHub Pages
+// project sub-path, or a local file preview.
+export default defineConfig({
+  base: './',
+  plugins: [
+    react(),
+    VitePWA({
+      registerType: 'autoUpdate',
+      manifest: {
+        name: 'Local Anaesthetic Calculator',
+        short_name: 'LA Calculator',
+        description:
+          'Quickly calculate how much local anaesthetic can be given, by agent or mixture.',
+        theme_color: '#0b5cad',
+        background_color: '#ffffff',
+        display: 'standalone',
+        start_url: '.',
+        scope: '.',
+        icons: [
+          {
+            src: 'icon.svg',
+            sizes: 'any',
+            type: 'image/svg+xml',
+            purpose: 'any',
+          },
+        ],
+      },
+      workbox: {
+        globPatterns: ['**/*.{js,css,html,svg,woff,woff2}'],
+      },
+    }),
+  ],
+});
