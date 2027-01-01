@@ -24,7 +24,7 @@ export interface GivenDose extends DoseComponent {
 
 /**
  * A fixed-proportion mixture (or single agent). `recipeVolumeMl` fixes the
- * proportions only: e.g. 15 mL + 15 mL means equal parts, and the calculator
+ * proportions only: e.g. 20 mL + 10 mL means 2:1 parts, and the calculator
  * scales the whole recipe to the maximum allowable total volume.
  */
 export interface RecipeComponent extends DoseComponent {
@@ -214,17 +214,17 @@ export function dilution(
   return { mixtureMl, salineMl: Math.max(0, wantedMl - mixtureMl) };
 }
 
-/** The locally fixed breast-surgery mixture: equal parts, 30 mL recipe. */
+/** The locally fixed breast-surgery mixture: 20 mL + 10 mL, 30 mL recipe. */
 export const BREAST_MIX: Recipe = {
   label: 'Breast mix',
   components: [
+    { agentId: 'bupivacaine', concentrationPct: 0.25, recipeVolumeMl: 20 },
     {
       agentId: 'lidocaine',
       concentrationPct: 2,
       withAdrenaline: true,
-      recipeVolumeMl: 15,
+      recipeVolumeMl: 10,
     },
-    { agentId: 'bupivacaine', concentrationPct: 0.25, recipeVolumeMl: 15 },
   ],
 };
 

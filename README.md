@@ -40,8 +40,8 @@ bump it and note the change here whenever a ceiling changes.
   5 mg/kg (BNFC), paediatric articaine cap 385 mg; articaine/chloroprocaine
   labelled dental-only / US-label respectively; per-agent source notes.
 - 2026-12-31.1 — initial ceiling set, as above. Breast-surgery mixture
-  preset: 15 mL lidocaine 2% with adrenaline 1:200,000 + 15 mL bupivacaine
-  0.25%.
+  preset: 20 mL bupivacaine 0.25% + 10 mL lidocaine 2% with adrenaline
+  1:200,000 (corrected 1 Jan 2027; originally recorded as 15 mL + 15 mL).
 
 ## Development
 

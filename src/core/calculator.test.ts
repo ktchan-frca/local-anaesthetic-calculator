@@ -72,37 +72,37 @@ describe('ceilings', () => {
   });
 });
 
-describe('breast mix (15 mL lidocaine 2% + adrenaline + 15 mL bupivacaine 0.25%)', () => {
-  it('70 kg, nothing given: give up to 34 mL', () => {
+describe('breast mix (20 mL bupivacaine 0.25% + 10 mL lidocaine 2% + adrenaline)', () => {
+  it('70 kg, nothing given: give up to 39 mL', () => {
     const result = maxRecipeVolume(BREAST_MIX, [], adult70);
-    expect(result?.wholeMl).toBe(34);
-    expect(result?.exactMl).toBeCloseTo(34.0, 0);
-    expect(result?.recipeFraction).toBeCloseTo(0.88, 2);
+    expect(result?.wholeMl).toBe(39);
+    expect(result?.exactMl).toBeCloseTo(39.2, 1);
+    expect(result?.recipeFraction).toBeCloseTo(0.765, 2);
   });
 
-  it('60 kg: 29 mL, and the full 30 mL recipe is over ceiling', () => {
+  it('60 kg: 33 mL, full 30 mL recipe within ceiling', () => {
     const result = maxRecipeVolume(BREAST_MIX, [], adult60);
-    expect(result?.wholeMl).toBe(29);
-    expect(result?.exactMl).toBeCloseTo(29.2, 1);
-    expect(result?.recipeFraction).toBeCloseTo(1.027, 2);
+    expect(result?.wholeMl).toBe(33);
+    expect(result?.exactMl).toBeCloseTo(33.6, 1);
+    expect(result?.recipeFraction).toBeCloseTo(0.893, 2);
   });
 
-  it('70 kg after 20 mL levobupivacaine 0.25% block: 21 mL', () => {
+  it('70 kg after 20 mL levobupivacaine 0.25% block: 25 mL', () => {
     const result = maxRecipeVolume(
       BREAST_MIX,
       [{ agentId: 'levobupivacaine', concentrationPct: 0.25, volumeMl: 20 }],
       adult70,
     );
-    expect(result?.wholeMl).toBe(21);
-    expect(result?.exactMl).toBeCloseTo(21.9, 1);
+    expect(result?.wholeMl).toBe(25);
+    expect(result?.exactMl).toBeCloseTo(25.2, 1);
     expect(result?.alreadyFraction).toBeCloseTo(0.357, 2);
   });
 
-  it('dilution: wanting 40 mL at 70 kg is 34 mL mixture + 6 mL saline', () => {
+  it('dilution: wanting 40 mL at 70 kg is 39.2 mL mixture + 0.8 mL saline', () => {
     const result = maxRecipeVolume(BREAST_MIX, [], adult70);
     const d = dilution(40, result!.exactMl);
-    expect(d?.mixtureMl).toBeCloseTo(34, 0);
-    expect(d?.salineMl).toBeCloseTo(6, 0);
+    expect(d?.mixtureMl).toBeCloseTo(39.2, 1);
+    expect(d?.salineMl).toBeCloseTo(0.8, 1);
   });
 });
 

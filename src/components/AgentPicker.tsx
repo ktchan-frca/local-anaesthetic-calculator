@@ -129,8 +129,8 @@ export function AgentPicker({ onSelect, showBreastMix = true }: Props) {
           <IonCardHeader>
             <IonCardTitle>Breast mix</IonCardTitle>
             <div className="breast-recipe">
-              <span>15 mL lidocaine 2% + adrenaline 1:200,000</span>
-              <span>15 mL bupivacaine 0.25%</span>
+              <span>20 mL bupivacaine 0.25%</span>
+              <span>10 mL lidocaine 2% + adrenaline 1:200,000</span>
             </div>
           </IonCardHeader>
         </IonCard>
